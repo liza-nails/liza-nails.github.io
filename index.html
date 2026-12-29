@@ -1041,10 +1041,12 @@ h3 { font-size: clamp(18px, 2vw, 22px); }
         <h2 id="modalTitle">Записаться к&nbsp;Лизе</h2>
         <p class="modal__sub">Оставь имя, телефон, дату и время — я свяжусь с тобой для подтверждения.</p>
 
-        <form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="bookingForm" novalidate>
-          <input type="hidden" name="form-name" value="booking">
+        <form name="booking" method="POST" action="https://formsubmit.co/fedorovdaniil953@gmail.com" id="bookingForm" novalidate>
+          <input type="hidden" name="_subject" value="Новая запись на маникюр с сайта">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
           <p class="hp-field" hidden>
-            <label>Не заполняй это поле: <input name="bot-field"></label>
+            <label>Не заполняй это поле: <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
           </p>
 
           <label class="field">
@@ -1266,33 +1268,39 @@ h3 { font-size: clamp(18px, 2vw, 22px); }
       var time = fTime.value;
       var prettyDate = date.split('-').reverse().join('.');
 
-      // На опубликованном сайте (Netlify) заявка уходит в Netlify Forms,
-      // а оттуда — на почту, указанную в уведомлениях формы.
+      // Заявка уходит через FormSubmit на почту мастера.
+      // Первое письмо на новый адрес требует подтверждения (ссылка-активация в письме).
       var isLocalPreview = location.protocol === 'file:';
-      var body = new URLSearchParams();
-      body.set('form-name', 'booking');
-      body.set('name', name);
-      body.set('phone', phone);
-      body.set('date', date);
-      body.set('time', time);
-      body.set('bot-field', '');
+      var payload = {
+        name: name,
+        phone: phone,
+        date: prettyDate,
+        time: time,
+        _subject: 'Запись на маникюр: ' + name + ', ' + prettyDate + ' в ' + time,
+        _template: 'table',
+        _captcha: 'false'
+      };
 
       if (isLocalPreview) {
         // Локальный предпросмотр: не притворяемся, что письмо ушло.
-        errForm.textContent = 'Это локальный предпросмотр. После публикации на Netlify заявка отправится в форму сайта и придёт мастеру на почту.';
+        errForm.textContent = 'Это локальный предпросмотр. После публикации на сайте заявка отправится на почту мастера.';
         return;
       }
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'Отправляем…';
 
-      fetch('/', {
+      fetch('https://formsubmit.co/ajax/fedorovdaniil953@gmail.com', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString()
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
       })
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && data.success === 'false') throw new Error('rejected');
           successText.textContent = name + ', заявка на ' + prettyDate + ' в ' + time + ' принята! Лиза свяжется с тобой по номеру ' + phone + ' для подтверждения.';
           showSuccess();
           form.reset();
