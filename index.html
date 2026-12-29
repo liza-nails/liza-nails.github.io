@@ -722,6 +722,29 @@ h3 { font-size: 20px; font-size: clamp(18px, 2vw, 22px); }
 }
 .js-anim .reveal.is-visible { opacity: 1; transform: none; }
 
+/* ===== Первый экран на десктопе: шапка + герой + бегущая строка =====
+   Герой делаем компактнее, чтобы бегущая строка была видна сразу при открытии сайта. */
+@media (min-width: 1021px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    padding-top: clamp(16px, 2.6vh, 28px);
+    padding-bottom: clamp(14px, 2.2vh, 24px);
+  }
+  .hero__grid { width: 100%; }
+  .hero h1 { font-size: 46px; font-size: clamp(36px, 4.4vw, 56px); }
+  .hero__text {
+    margin: 14px 0;
+    font-size: 15px;
+    font-size: clamp(14px, 1.05vw, 15.5px);
+    line-height: 1.55;
+  }
+  .hero__stats { margin-bottom: 14px; gap: 10px; }
+  .stat { padding: 8px 14px; }
+  .hero__cta { gap: 10px; }
+  .hero__cta .btn { min-height: 48px; padding: 10px 22px; font-size: 15px; }
+}
+
 /* ===== Адаптив ===== */
 @media (max-width: 1020px) {
   .nav { display: none; }
