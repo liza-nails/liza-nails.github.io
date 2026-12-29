@@ -528,6 +528,7 @@ h3 { font-size: 20px; font-size: clamp(18px, 2vw, 22px); }
 
 /* Адрес */
 .section--place { padding-top: 32px; padding-top: clamp(24px, 4vw, 48px); }
+#place { scroll-margin-top: 72px; }
 .place {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -786,7 +787,7 @@ h3 { font-size: 20px; font-size: clamp(18px, 2vw, 22px); }
       <a href="#reviews">Отзывы</a>
       <a href="#place">Адрес</a>
     </nav>
-    <button class="btn btn--pink btn--small js-open-modal" type="button">Записаться</button>
+    <a class="btn btn--pink btn--small" href="#place">Записаться</a>
   </header>
 
   <main>
@@ -823,7 +824,7 @@ h3 { font-size: 20px; font-size: clamp(18px, 2vw, 22px); }
             </div>
           </div>
           <div class="hero__cta">
-            <button class="btn btn--pink js-open-modal" type="button">Записаться на маникюр</button>
+            <a class="btn btn--pink" href="#place">Записаться на маникюр</a>
             <a class="btn btn--ghost" href="#works">Смотреть работы</a>
           </div>
         </div>
