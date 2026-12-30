@@ -383,6 +383,7 @@ section[id] { scroll-margin-top: 86px; }
   line-height: 1.55;
   color: var(--muted);
 }
+.section__note a { color: var(--accent); font-weight: 700; }
 
 /* ===== Меню ===== */
 .menu-grid {
@@ -638,7 +639,7 @@ section[id] { scroll-margin-top: 86px; }
   text-transform: uppercase;
   color: var(--accent);
 }
-.contact-item__val { font-size: 15.5px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.contact-item__val { font-size: 15.5px; font-weight: 600; line-height: 1.5; color: var(--ink); white-space: pre-line; }
 .contact-item__val a { text-decoration: none; border-bottom: 1px solid rgba(185, 106, 47, .45); }
 .contact-item__val a:hover { color: var(--accent); }
 .contacts__socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
@@ -1441,35 +1442,36 @@ section[id] { scroll-margin-top: 86px; }
             <p class="eyebrow">контакты</p>
             <h2>Как нас найти</h2>
           </div>
+          <p class="section__note">Показана выбранная точка. Чтобы посмотреть контакты другого адреса, выберите его в разделе <a href="#points">«Точки»</a> — блок обновится.</p>
         </div>
 
         <div class="contacts-grid">
           <div class="contacts">
-            <p class="contacts__lead">Мы ждём на Парнасе — рядом с отделением Почты.</p>
+            <p class="contacts__lead" id="contactsLead">Мы ждём на Парнасе — рядом с отделением Почты.</p>
 
             <div class="contacts__list">
               <div class="contact-item">
                 <div>
                   <p class="contact-item__label">Адрес</p>
-                  <p class="contact-item__val">ул. Фёдора Абрамова, 16, корп. 1<br>Санкт-Петербург, пос. Парголово</p>
+                  <p class="contact-item__val" id="contactsAddr">ул. Фёдора Абрамова, 16, корп. 1<br>Санкт-Петербург, пос. Парголово</p>
                 </div>
               </div>
               <div class="contact-item">
                 <div>
                   <p class="contact-item__label">Часы работы</p>
-                  <p class="contact-item__val">Пн–Пт: 08:00–21:00<br>Сб–Вс: 09:00–21:00</p>
+                  <p class="contact-item__val" id="contactsHours">Пн–Пт: 08:00–21:00<br>Сб–Вс: 09:00–21:00</p>
                 </div>
               </div>
               <div class="contact-item">
                 <div>
                   <p class="contact-item__label">Телефон</p>
-                  <p class="contact-item__val"><a href="tel:+79516553649">+7 (951) 655-36-49</a></p>
+                  <p class="contact-item__val"><a id="contactsPhone" href="tel:+79516553649">+7 (951) 655-36-49</a></p>
                 </div>
               </div>
               <div class="contact-item">
                 <div>
                   <p class="contact-item__label">Как добраться</p>
-                  <p class="contact-item__val">м. «Парнас» — около 1,3 км<br>Остановка «Улица Фёдора Абрамова / Улица Николая Рубцова» — около 230 м</p>
+                  <p class="contact-item__val" id="contactsDir">м. «Парнас» — около 1,3 км<br>Остановка «Улица Фёдора Абрамова / Улица Николая Рубцова» — около 230 м</p>
                 </div>
               </div>
             </div>
@@ -1487,11 +1489,11 @@ section[id] { scroll-margin-top: 86px; }
                 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.2A7 7 0 0 0 5 9.8C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
               </span>
               <h3>Жаркофф на карте</h3>
-              <p>ул. Фёдора Абрамова, 16, корп. 1 — рядом с Почтой, в пяти минутах транспортом от метро «Парнас».</p>
+              <p id="contactsMapText">ул. Фёдора Абрамова, 16, корп. 1 — рядом с Почтой, в пяти минутах транспортом от метро «Парнас».</p>
             </div>
             <div class="map-card__actions">
-              <a class="btn" href="https://yandex.ru/maps/org/kofe_zharkoff/171484542431" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах&nbsp;↗</a>
-              <a class="btn btn--ghost" href="https://2gis.ru/spb/firm/70000001089581626" target="_blank" rel="noopener noreferrer">Смотреть в 2ГИС</a>
+              <a class="btn" id="contactsYandex" href="https://yandex.ru/maps/org/kofe_zharkoff/171484542431" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах&nbsp;↗</a>
+              <a class="btn btn--ghost" id="contacts2gis" href="https://2gis.ru/spb/firm/70000001089581626" target="_blank" rel="noopener noreferrer">Смотреть в 2ГИС</a>
             </div>
           </div>
         </div>
@@ -1551,6 +1553,154 @@ section[id] { scroll-margin-top: 86px; }
     });
   }
 
+  // Контакты: блок «Как нас найти» меняется под выбранный адрес
+  var CONTACTS = {
+    abramova: {
+      lead: 'Мы ждём на Парнасе — рядом с отделением Почты.',
+      addr: 'ул. Фёдора Абрамова, 16, корп. 1\nСанкт-Петербург, пос. Парголово',
+      hours: 'Пн–Пт: 08:00–21:00\nСб–Вс: 09:00–21:00',
+      phone: '+7 (951) 655-36-49',
+      tel: '+79516553649',
+      dir: 'м. «Парнас» — около 1,3 км\nОстановка «Улица Фёдора Абрамова / Улица Николая Рубцова» — около 230 м',
+      map: 'ул. Фёдора Абрамова, 16, корп. 1 — рядом с Почтой, в пяти минутах транспортом от метро «Парнас».',
+      ya: 'https://yandex.ru/maps/org/kofe_zharkoff/171484542431',
+      gis: 'https://2gis.ru/spb/firm/70000001089581626'
+    },
+    zarechnaya: {
+      lead: 'Мы ждём в Парголово — на Заречной улице.',
+      addr: 'Заречная ул., 56\nпос. Парголово, Санкт-Петербург',
+      hours: 'Пн–Пт: 08:00–21:00\nСб–Вс: 09:00–21:00',
+      phone: '+7 (951) 655-36-49',
+      tel: '+79516553649',
+      dir: 'м. «Парнас» — около 2,5 км\nОстановка «Толубеевский проезд / Заречная улица» — около 40 м',
+      map: 'Заречная ул., 56 — кофейня с магазином зернового кофе на развес и мини-библиотекой.',
+      ya: 'https://yandex.ru/maps/org/zharkoff/159000221730',
+      gis: ''
+    },
+    shishkina: {
+      lead: 'Мы ждём в Парголово — на улице Шишкина.',
+      addr: 'ул. Шишкина, 301\nпос. Парголово, Санкт-Петербург',
+      hours: 'Ежедневно: 08:00–21:00',
+      phone: '+7 (951) 655-36-49',
+      tel: '+79516553649',
+      dir: 'м. «Парнас» — около 2,7 км\nОстановка «Заречная улица, 42» — около 440 м',
+      map: 'ул. Шишкина, 301 — точка в Парголово: зерно, молотый кофе и дрип-пакеты.',
+      ya: 'https://yandex.ru/maps/org/zharkoff/101804247499',
+      gis: 'https://2gis.ru/spb/firm/70000001110303415'
+    },
+    kom12: {
+      lead: 'Мы ждём прямо у метро «Комендантский проспект» — 42 метра от выхода.',
+      addr: 'Комендантский просп., 12, корп. 1\nСанкт-Петербург · цокольный этаж',
+      hours: 'Пн–Пт: 08:00–21:00\nСб–Вс: 09:00–21:00',
+      phone: '+7 (951) 655-36-49',
+      tel: '+79516553649',
+      dir: 'м. «Комендантский проспект» — 42 м, прямо у выхода из метро',
+      map: 'Комендантский просп., 12, корп. 1 — цокольный этаж, 42 метра от выхода из метро «Комендантский проспект».',
+      ya: 'https://yandex.ru/maps/org/kofe_zharkoff/139057963219',
+      gis: 'https://2gis.ru/spb/firm/70000001075812666'
+    },
+    parashyut: {
+      lead: 'Мы ждём в ЖК Up! Комендантский — на Парашютной улице.',
+      addr: 'Парашютная ул., 34\nСанкт-Петербург · ЖК Up! Комендантский',
+      hours: 'Ежедневно: 08:00–21:00',
+      phone: '+7 (967) 513-49-89',
+      tel: '+79675134989',
+      dir: 'м. «Комендантский проспект» — около 2,5 км\nОстановка «Мартыновский сквер» — около 400 м',
+      map: 'Парашютная ул., 34 — уютная точка в ЖК Up! Комендантский.',
+      ya: 'https://yandex.ru/maps/org/kofe_zharkoff/99141598082',
+      gis: 'https://2gis.ru/spb/firm/70000001056402087'
+    },
+    koroleva: {
+      lead: 'Мы ждём в ЖК «Юбилейный квартал» — на проспекте Королёва.',
+      addr: 'просп. Королёва, 61\nСанкт-Петербург · цокольный этаж',
+      hours: 'Пн–Пт: 08:30–21:00\nСб–Вс: 09:00–21:00',
+      phone: '+7 (812) 982-49-74',
+      tel: '+78129824974',
+      dir: 'м. «Комендантский проспект» — около 3,1 км\nОстановка «Шуваловский проспект» — около 140 м',
+      map: 'просп. Королёва, 61 — цокольный этаж ЖК «Юбилейный квартал», обжарка кофе и мастер-классы.',
+      ya: 'https://yandex.ru/maps/org/kofe_zharkoff/70615386305',
+      gis: 'https://2gis.ru/spb/firm/70000001037049139'
+    },
+    kom58: {
+      lead: 'Мы ждём в ЖК Legenda на Комендантском.',
+      addr: 'Комендантский просп., 58, корп. 1\nСанкт-Петербург · ЖК Legenda',
+      hours: 'Ежедневно: 08:00–21:00',
+      phone: '+7 (921) 640-24-38',
+      tel: '+79216402438',
+      dir: 'м. «Комендантский проспект» — около 3,4 км\nОстановка «Глухарская улица» — около 220 м',
+      map: 'Комендантский просп., 58, корп. 1 — ЖК Legenda на Комендантском: зёрна, раф и пончики.',
+      ya: 'https://yandex.ru/maps/org/zharkoff/81764247963',
+      gis: 'https://2gis.ru/spb/firm/70000001093331857'
+    },
+    plesetskaya: {
+      lead: 'Мы ждём в ЖК Ariosto — на Плесецкой улице.',
+      addr: 'Плесецкая ул., 2\nСанкт-Петербург · ЖК Ariosto',
+      hours: 'Пн–Пт: 08:00–21:00\nСб–Вс: 09:00–21:00',
+      phone: '+7 (951) 655-36-49',
+      tel: '+79516553649',
+      dir: 'м. «Комендантский проспект» — около 4,3 км\nОстановка «Глухарская улица» — около 520 м',
+      map: 'Плесецкая ул., 2 — ЖК Ariosto, Юнтолово: кофе с собой, зёрна и чай.',
+      ya: 'https://yandex.ru/maps/org/zharkoff/180536716328',
+      gis: ''
+    },
+    avia69: {
+      lead: 'Мы ждём в ЖК «Чистое небо» — на проспекте Авиаконструкторов.',
+      addr: 'просп. Авиаконструкторов, 69\nСанкт-Петербург · 1 этаж',
+      hours: 'Пн–Пт: 08:00–21:00\nСб–Вс: 09:00–21:00',
+      phone: '+7 (951) 655-36-49',
+      tel: '+79516553649',
+      dir: 'м. «Комендантский проспект» — около 5 км\nОстановка «Арцеуловская аллея» — около 230 м',
+      map: 'просп. Авиаконструкторов, 69 — ЖК «Чистое небо»: зёрна и дрип-пакеты.',
+      ya: 'https://yandex.ru/maps/org/zharkoff/170841524161',
+      gis: 'https://2gis.ru/spb/firm/70000001115252387'
+    },
+    suzdal: {
+      lead: 'Мы ждём в ЖК «Новоорловский» — на Суздальском шоссе.',
+      addr: 'Суздальское шоссе, 22, корп. 2\nСанкт-Петербург · ЖК «Новоорловский»',
+      hours: 'Пн–Пт: 08:00–21:00\nСб–Вс: 09:00–21:00',
+      phone: '+7 (967) 513-49-89',
+      tel: '+79675134989',
+      dir: 'м. «Проспект Просвещения» — около 4,4 км\nОстановка «Шуваловский путепровод» — около 265 м',
+      map: 'Суздальское шоссе, 22, корп. 2 — ЖК «Новоорловский», обжарка и авторские напитки.',
+      ya: 'https://yandex.ru/maps/org/kofe_zharkoff/14507908867',
+      gis: 'https://2gis.ru/spb/firm/70000001068613578'
+    }
+  };
+
+  var contactEls = {
+    lead: document.getElementById('contactsLead'),
+    addr: document.getElementById('contactsAddr'),
+    hours: document.getElementById('contactsHours'),
+    phone: document.getElementById('contactsPhone'),
+    dir: document.getElementById('contactsDir'),
+    map: document.getElementById('contactsMapText'),
+    ya: document.getElementById('contactsYandex'),
+    gis: document.getElementById('contacts2gis')
+  };
+
+  function renderContacts(id) {
+    var c = CONTACTS[id];
+    if (!c) return;
+    if (contactEls.lead) contactEls.lead.textContent = c.lead;
+    if (contactEls.addr) contactEls.addr.textContent = c.addr;
+    if (contactEls.hours) contactEls.hours.textContent = c.hours;
+    if (contactEls.phone) {
+      contactEls.phone.setAttribute('href', 'tel:' + c.tel);
+      contactEls.phone.textContent = c.phone;
+    }
+    if (contactEls.dir) contactEls.dir.textContent = c.dir;
+    if (contactEls.map) contactEls.map.textContent = c.map;
+    if (contactEls.ya && c.ya) contactEls.ya.setAttribute('href', c.ya);
+    if (contactEls.gis) {
+      if (c.gis) {
+        contactEls.gis.setAttribute('href', c.gis);
+        contactEls.gis.hidden = false;
+      } else {
+        contactEls.gis.hidden = true;
+      }
+    }
+  }
+
   // Точки: выбор адреса — подробности справа
   var pointBtns = document.querySelectorAll('.point-btn[data-point]');
   var pointCards = document.querySelectorAll('.point-card[data-point]');
@@ -1568,6 +1718,7 @@ section[id] { scroll-margin-top: 86px; }
         pointCards[b].classList.toggle('is-active', isOn);
         if (isOn) shown = pointCards[b];
       }
+      renderContacts(id);
       if (scrollToCard && shown && window.matchMedia && window.matchMedia('(max-width: 1020px)').matches) {
         var rect = shown.getBoundingClientRect();
         if (rect.top > window.innerHeight * 0.6 || rect.top < 0) {
