@@ -1711,19 +1711,21 @@ section[id] { scroll-margin-top: 86px; }
         pointBtns[a].classList.toggle('is-active', on);
         pointBtns[a].setAttribute('aria-pressed', on ? 'true' : 'false');
       }
-      var shown = null;
       for (var b = 0; b < pointCards.length; b++) {
         var isOn = pointCards[b].getAttribute('data-point') === id;
         if (isOn) pointCards[b].removeAttribute('hidden'); else pointCards[b].setAttribute('hidden', '');
         pointCards[b].classList.toggle('is-active', isOn);
-        if (isOn) shown = pointCards[b];
       }
       renderContacts(id);
-      if (scrollToCard && shown && window.matchMedia && window.matchMedia('(max-width: 1020px)').matches) {
-        var rect = shown.getBoundingClientRect();
-        if (rect.top > window.innerHeight * 0.6 || rect.top < 0) {
-          var y = rect.top + (window.pageYOffset || document.documentElement.scrollTop) - 84;
-          try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+      if (scrollToCard) {
+        var contacts = document.getElementById('contacts');
+        if (contacts) {
+          var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          try {
+            contacts.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          } catch (e) {
+            contacts.scrollIntoView();
+          }
         }
       }
     };
