@@ -710,6 +710,84 @@ section[id] { scroll-margin-top: 86px; }
 .footer__inner a[href^="tel"]:hover { color: var(--accent); }
 .footer__note { margin-top: 14px; font-size: 12px; color: var(--muted); }
 
+/* ===== Точки ===== */
+.points {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: 22px;
+  align-items: start;
+}
+.points__list { display: grid; gap: 8px; }
+.points__group {
+  margin: 14px 0 2px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.points__group:first-child { margin-top: 0; }
+
+.point-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.point-btn:hover { border-color: var(--accent); }
+.point-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.point-btn.is-active { border-color: var(--accent); background: rgba(185, 106, 47, .1); box-shadow: 0 12px 26px -20px rgba(42, 28, 18, .55); }
+.point-btn__addr { font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--ink); }
+.point-btn__meta { font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+
+.points__detail { position: sticky; top: 92px; }
+.point-card {
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 24px 50px -36px rgba(42, 28, 18, .45);
+  scroll-margin-top: 92px;
+}
+.point-card[hidden] { display: none; }
+.point-card__label {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.point-card__title { font-size: 26px; margin-bottom: 8px; }
+.point-card__meta { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.point-card__text { margin: 0 0 14px; font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+.point-card__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.point-card__tags li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.point-card__facts { margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
+.point-card__facts div { display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--line); }
+.point-card__facts dt { flex: 0 0 104px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.point-card__facts dd { flex: 1 1 180px; margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.point-card__facts dd a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(185, 106, 47, .45); }
+.point-card__facts dd a:hover { color: var(--accent); }
+.point-card__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
 /* ===== Появление при скролле ===== */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.is-in { opacity: 1; transform: none; }
@@ -742,6 +820,8 @@ section[id] { scroll-margin-top: 86px; }
   .hero__photo { max-width: 520px; margin: 0 auto; width: 100%; }
   .hero h1 { max-width: 16ch; }
   .features__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .points { grid-template-columns: minmax(0, 1fr); }
+  .points__detail { position: static; }
   .menu-grid { grid-template-columns: minmax(0, 1fr); }
   .beans-grid { grid-template-columns: minmax(0, 1fr); }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
@@ -762,6 +842,10 @@ section[id] { scroll-margin-top: 86px; }
   .hero__badge { top: -8px; right: 8px; }
   .section { padding: 42px 0; }
   .features { padding-top: 8px; }
+  .point-card { padding: 20px 18px; }
+  .point-card__title { font-size: 22px; }
+  .point-card__facts dt { flex: 0 0 100%; }
+  .point-btn { padding: 11px 14px; }
   .menu-card { padding: 20px 18px; }
   .season { padding: 22px 18px; }
   .bean { padding: 14px; gap: 12px; }
@@ -779,11 +863,12 @@ section[id] { scroll-margin-top: 86px; }
   .btn { width: 100%; }
   .hero__cta .btn { width: auto; flex: 1 1 auto; }
   .map-card__actions .btn { width: 100%; }
+  .point-card__actions .btn { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .rating, .social-btn, .burger span { transition: none; }
+  .btn, .rating, .social-btn, .burger span, .point-btn { transition: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn:hover { transform: none; }
 }
@@ -805,6 +890,7 @@ section[id] { scroll-margin-top: 86px; }
       </a>
 
       <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#points">Точки</a>
         <a href="#menu">Меню</a>
         <a href="#beans">Зерно</a>
         <a href="#about">О точке</a>
@@ -838,10 +924,11 @@ section[id] { scroll-margin-top: 86px; }
             <div class="stat"><b>4,9</b><span>на Яндекс Картах</span></div>
             <div class="stat"><b>30+</b><span>сортов зерна</span></div>
             <div class="stat"><b>от 90 ₽</b><span>капучино</span></div>
+            <div class="stat"><b>10</b><span>точек в городе</span></div>
           </div>
           <div class="hero__cta">
-            <a class="btn" href="#menu">Что в меню</a>
-            <a class="btn btn--ghost" href="#contacts">Как добраться</a>
+            <a class="btn" href="#points">Все точки</a>
+            <a class="btn btn--ghost" href="#menu">Что в меню</a>
           </div>
         </div>
 
@@ -864,6 +951,282 @@ section[id] { scroll-margin-top: 86px; }
           <li class="feature">Поможем выбрать</li>
           <li class="feature">Можно с собакой</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ТОЧКИ -->
+    <section class="section" id="points">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">наши точки</p>
+            <h2>У нас несколько точек — выберите ту, что ближе к дому</h2>
+          </div>
+          <p class="section__note">Шесть точек — рядом с метро «Комендантский проспект»: одна прямо у выхода из метро, остальные — в 10–15 минутах на автобусе или машине. Нажмите на адрес — покажем, что там есть, часы работы и телефон.</p>
+        </div>
+
+        <div class="points">
+          <div class="points__list" role="group" aria-label="Адреса точек Жаркофф">
+            <p class="points__group">Парнас и Парголово</p>
+
+            <button class="point-btn is-active" type="button" data-point="abramova" aria-pressed="true">
+              <span class="point-btn__addr">ул. Фёдора Абрамова, 16, корп. 1</span>
+              <span class="point-btn__meta">рядом с Почтой · м. «Парнас» — 1,3 км</span>
+            </button>
+            <button class="point-btn" type="button" data-point="zarechnaya" aria-pressed="false">
+              <span class="point-btn__addr">Заречная ул., 56</span>
+              <span class="point-btn__meta">магазин зерна и мини-библиотека</span>
+            </button>
+            <button class="point-btn" type="button" data-point="shishkina" aria-pressed="false">
+              <span class="point-btn__addr">ул. Шишкина, 301</span>
+              <span class="point-btn__meta">зёрна, молотый кофе и дрипы</span>
+            </button>
+
+            <p class="points__group">Рядом с метро «Комендантский проспект»</p>
+
+            <button class="point-btn" type="button" data-point="kom12" aria-pressed="false">
+              <span class="point-btn__addr">Комендантский просп., 12, корп. 1</span>
+              <span class="point-btn__meta">42 м от метро · цокольный этаж</span>
+            </button>
+            <button class="point-btn" type="button" data-point="parashyut" aria-pressed="false">
+              <span class="point-btn__addr">Парашютная ул., 34</span>
+              <span class="point-btn__meta">2,5 км от метро · ЖК Up! Комендантский</span>
+            </button>
+            <button class="point-btn" type="button" data-point="koroleva" aria-pressed="false">
+              <span class="point-btn__addr">просп. Королёва, 61</span>
+              <span class="point-btn__meta">3,1 км от метро · ЖК «Юбилейный квартал»</span>
+            </button>
+            <button class="point-btn" type="button" data-point="kom58" aria-pressed="false">
+              <span class="point-btn__addr">Комендантский просп., 58, корп. 1</span>
+              <span class="point-btn__meta">3,4 км от метро · ЖК Legenda на Комендантском</span>
+            </button>
+            <button class="point-btn" type="button" data-point="plesetskaya" aria-pressed="false">
+              <span class="point-btn__addr">Плесецкая ул., 2</span>
+              <span class="point-btn__meta">4,3 км от метро · ЖК Ariosto</span>
+            </button>
+            <button class="point-btn" type="button" data-point="avia69" aria-pressed="false">
+              <span class="point-btn__addr">просп. Авиаконструкторов, 69</span>
+              <span class="point-btn__meta">5 км от метро · ЖК «Чистое небо»</span>
+            </button>
+
+            <p class="points__group">Рядом с метро «Проспект Просвещения»</p>
+
+            <button class="point-btn" type="button" data-point="suzdal" aria-pressed="false">
+              <span class="point-btn__addr">Суздальское шоссе, 22, корп. 2</span>
+              <span class="point-btn__meta">4,4 км от метро · ЖК «Новоорловский»</span>
+            </button>
+          </div>
+
+          <div class="points__detail">
+            <article class="point-card is-active" id="point-abramova" data-point="abramova">
+              <p class="point-card__label">Парнас · рядом с Почтой</p>
+              <h3 class="point-card__title">ул. Фёдора Абрамова, 16, корп. 1</h3>
+              <p class="point-card__meta">пос. Парголово · м. «Парнас» — около 1,3 км · остановка «Улица Фёдора Абрамова / Улица Николая Рубцова» — 230 м</p>
+              <p class="point-card__text">Маленькая кофейня у Почты: кофе с собой, больше 30 сортов зерна, полка для буккроссинга и бариста, которые помогут выбрать сорт.</p>
+              <ul class="point-card__tags">
+                <li>кофе с собой</li>
+                <li>30+ сортов зерна</li>
+                <li>буккроссинг</li>
+                <li>можно с собакой</li>
+              </ul>
+              <dl class="point-card__facts">
+                <div><dt>Часы работы</dt><dd>Пн–Пт 08:00–21:00<br>Сб–Вс 09:00–21:00</dd></div>
+                <div><dt>Телефон</dt><dd><a href="tel:+79516553649">+7 (951) 655-36-49</a></dd></div>
+                <div><dt>Рейтинг</dt><dd>4,9 на Яндекс Картах (70 оценок) · 4,8 в 2ГИС (44 оценки)</dd></div>
+              </dl>
+              <div class="point-card__actions">
+                <a class="btn btn--small" href="https://yandex.ru/maps/org/kofe_zharkoff/171484542431" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах&nbsp;↗</a>
+              </div>
+            </article>
+
+            <article class="point-card" id="point-zarechnaya" data-point="zarechnaya" hidden>
+              <p class="point-card__label">Парголово · Заречная</p>
+              <h3 class="point-card__title">Заречная ул., 56</h3>
+              <p class="point-card__meta">пос. Парголово · м. «Парнас» — около 2,5 км · остановка «Толубеевский проезд / Заречная улица» — 40 м</p>
+              <p class="point-card__text">Кофейня, совмещённая с магазином зернового кофе на развес. Внутри — мини-библиотека с книгообменом, а ещё это пункт самовывоза заказов с сайта сети.</p>
+              <ul class="point-card__tags">
+                <li>кофе с собой</li>
+                <li>зерно на развес</li>
+                <li>книгообмен</li>
+                <li>самовывоз</li>
+              </ul>
+              <dl class="point-card__facts">
+                <div><dt>Часы работы</dt><dd>Пн–Пт 08:00–21:00<br>Сб–Вс 09:00–21:00</dd></div>
+                <div><dt>Телефон</dt><dd><a href="tel:+79516553649">+7 (951) 655-36-49</a></dd></div>
+                <div><dt>Рейтинг</dt><dd>4,8 на Яндекс Картах (44 оценки) · «Хорошее место 2026»</dd></div>
+              </dl>
+              <div class="point-card__actions">
+                <a class="btn btn--small" href="https://yandex.ru/maps/org/zharkoff/159000221730" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах&nbsp;↗</a>
+              </div>
+            </article>
+
+            <article class="point-card" id="point-shishkina" data-point="shishkina" hidden>
+              <p class="point-card__label">Парголово · Шишкина</p>
+              <h3 class="point-card__title">ул. Шишкина, 301</h3>
+              <p class="point-card__meta">пос. Парголово · м. «Парнас» — около 2,7 км · остановка «Заречная улица, 42» — 440 м</p>
+              <p class="point-card__text">Точка в Парголово: кофе с собой, зерно, молотый кофе и дрип-пакетики. Бариста помогут выбрать и подскажут, как заваривать.</p>
+              <ul class="point-card__tags">
+                <li>кофе с собой</li>
+                <li>зёрна</li>
+                <li>дрип-пакеты</li>
+                <li>молотый кофе</li>
+              </ul>
+              <dl class="point-card__facts">
+                <div><dt>Часы работы</dt><dd>08:00–21:00</dd></div>
+                <div><dt>Телефон</dt><dd><a href="tel:+79516553649">+7 (951) 655-36-49</a></dd></div>
+                <div><dt>Рейтинг</dt><dd>4,5 на Яндекс Картах (15 оценок) · 5,0 в 2ГИС (7 оценок)</dd></div>
+              </dl>
+              <div class="point-card__actions">
+                <a class="btn btn--small" href="https://yandex.ru/maps/org/zharkoff/101804247499" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах&nbsp;↗</a>
+              </div>
+            </article>
+
+            <article class="point-card" id="point-kom12" data-point="kom12" hidden>
+              <p class="point-card__label">У метро · 42 метра от станции</p>
+              <h3 class="point-card__title">Комендантский просп., 12, корп. 1</h3>
+              <p class="point-card__meta">цокольный этаж · м. «Комендантский проспект» — 42 м, прямо у выхода из метро</p>
+              <p class="point-card__text">Самая близкая к метро точка: 42 метра от выхода со станции. Удобно заскочить по пути на работу или домой: кофе с собой, зёрна и чай.</p>
+              <ul class="point-card__tags">
+                <li>у метро</li>
+                <li>кофе с собой</li>
+                <li>зерно</li>
+                <li>чай</li>
+              </ul>
+              <dl class="point-card__facts">
+                <div><dt>Часы работы</dt><dd>Пн–Пт 08:00–21:00<br>Сб–Вс 09:00–21:00</dd></div>
+                <div><dt>Телефон</dt><dd><a href="tel:+79516553649">+7 (951) 655-36-49</a></dd></div>
+                <div><dt>Рейтинг</dt><dd>4,9 на Яндекс Картах (72 оценки) · 4,8 в 2ГИС (62 оценки) · «Хорошее место 2026»</dd></div>
+              </dl>
+              <div class="point-card__actions">
+                <a class="btn btn--small" href="https://yandex.ru/maps/org/kofe_zharkoff/139057963219" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах&nbsp;↗</a>
+              </div>
+            </article>
+
+            <article class="point-card" id="point-parashyut" data-point="parashyut" hidden>
+              <p class="point-card__label">ЖК Up! Комендантский</p>
+              <h3 class="point-card__title">Парашютная ул., 34</h3>
+              <p class="point-card__meta">м. «Комендантский проспект» — около 2,5 км · остановка «Мартыновский сквер» — 400 м</p>
+              <p class="point-card__text">Уютная точка в ЖК Up! Комендантский: кофе с собой, зёрна и чай, можно с собакой. Гости особенно хвалят сезонные напитки и бариста Полину.</p>
+              <ul class="point-card__tags">
+                <li>кофе с собой</li>
+                <li>зерно</li>
+                <li>чай</li>
+                <li>можно с собакой</li>
+              </ul>
+              <dl class="point-card__facts">
+                <div><dt>Часы работы</dt><dd>08:00–21:00</dd></div>
+                <div><dt>Телефон</dt><dd><a href="tel:+79675134989">+7 (967) 513-49-89</a></dd></div>
+                <div><dt>Рейтинг</dt><dd>5,0 на Яндекс Картах (93 оценки) · 4,5 в 2ГИС (25 оценок) · «Хорошее место 2026»</dd></div>
+              </dl>
+              <div class="point-card__actions">
+                <a class="btn btn--small" href="https://yandex.ru/maps/org/kofe_zharkoff/99141598082" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах&nbsp;↗</a>
+              </div>
+            </article>
+
+            <article class="point-card" id="point-koroleva" data-point="koroleva" hidden>
+              <p class="point-card__label">ЖК «Юбилейный квартал» · цокольный этаж</p>
+              <h3 class="point-card__title">просп. Королёва, 61</h3>
+              <p class="point-card__meta">м. «Комендантский проспект» — около 3,1 км · остановка «Шуваловский проспект» — 140 м</p>
+              <p class="point-card__text">Кофейня с обжаркой кофе в «Юбилейном квартале». Здесь бывают мастер-классы по завариванию, есть самовывоз и подарочные сертификаты.</p>
+              <ul class="point-card__tags">
+                <li>кофе с собой</li>
+                <li>обжарка кофе</li>
+                <li>мастер-классы</li>
+                <li>самовывоз</li>
+              </ul>
+              <dl class="point-card__facts">
+                <div><dt>Часы работы</dt><dd>Пн–Пт 08:30–21:00<br>Сб–Вс 09:00–21:00</dd></div>
+                <div><dt>Телефон</dt><dd><a href="tel:+78129824974">+7 (812) 982-49-74</a></dd></div>
+                <div><dt>Рейтинг</dt><dd>5,0 на Яндекс Картах (95 оценок) · 4,2 в 2ГИС (39 оценок)</dd></div>
+              </dl>
+              <div class="point-card__actions">
+                <a class="btn btn--small" href="https://yandex.ru/maps/org/kofe_zharkoff/70615386305" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах&nbsp;↗</a>
+              </div>
+            </article>
+
+            <article class="point-card" id="point-kom58" data-point="kom58" hidden>
+              <p class="point-card__label">ЖК Legenda на Комендантском</p>
+              <h3 class="point-card__title">Комендантский просп., 58, корп. 1</h3>
+              <p class="point-card__meta">м. «Комендантский проспект» — около 3,4 км · остановка «Глухарская улица» — 220 м</p>
+              <p class="point-card__text">Точка в ЖК Legenda на Комендантском: свежеобжаренный кофе в зёрнах, капучино, раф и американо, а ещё пончики, эклеры и макаруны.</p>
+              <ul class="point-card__tags">
+                <li>кофе с собой</li>
+                <li>зёрна</li>
+                <li>пончики и эклеры</li>
+                <li>можно с собакой</li>
+              </ul>
+              <dl class="point-card__facts">
+                <div><dt>Часы работы</dt><dd>08:00–21:00</dd></div>
+                <div><dt>Телефон</dt><dd><a href="tel:+79216402438">+7 (921) 640-24-38</a></dd></div>
+                <div><dt>Рейтинг</dt><dd>5,0 на Яндекс Картах (91 оценка) · «Хорошее место 2026»</dd></div>
+              </dl>
+              <div class="point-card__actions">
+                <a class="btn btn--small" href="https://yandex.ru/maps/org/zharkoff/81764247963" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах&nbsp;↗</a>
+              </div>
+            </article>
+
+            <article class="point-card" id="point-plesetskaya" data-point="plesetskaya" hidden>
+              <p class="point-card__label">ЖК Ariosto · Юнтолово</p>
+              <h3 class="point-card__title">Плесецкая ул., 2</h3>
+              <p class="point-card__meta">м. «Комендантский проспект» — около 4,3 км · остановка «Глухарская улица» — 520 м</p>
+              <p class="point-card__text">Точка в ЖК Ariosto: кофе с собой, зёрна и чай. Гости отмечают, что здесь всегда помогут подобрать кофе по вкусу.</p>
+              <ul class="point-card__tags">
+                <li>кофе с собой</li>
+                <li>зерно</li>
+                <li>чай</li>
+              </ul>
+              <dl class="point-card__facts">
+                <div><dt>Часы работы</dt><dd>Пн–Пт 08:00–21:00<br>Сб–Вс 09:00–21:00</dd></div>
+                <div><dt>Телефон</dt><dd><a href="tel:+79516553649">+7 (951) 655-36-49</a></dd></div>
+                <div><dt>Рейтинг</dt><dd>4,9 на Яндекс Картах (52 оценки) · «Хорошее место 2026»</dd></div>
+              </dl>
+              <div class="point-card__actions">
+                <a class="btn btn--small" href="https://yandex.ru/maps/org/zharkoff/180536716328" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах&nbsp;↗</a>
+              </div>
+            </article>
+
+            <article class="point-card" id="point-avia69" data-point="avia69" hidden>
+              <p class="point-card__label">ЖК «Чистое небо» · 1 этаж</p>
+              <h3 class="point-card__title">просп. Авиаконструкторов, 69</h3>
+              <p class="point-card__meta">м. «Комендантский проспект» — около 5 км · остановка «Арцеуловская аллея» — 230 м</p>
+              <p class="point-card__text">Новая точка в ЖК «Чистое небо»: кофе с собой, зёрна и дрип-пакеты собственного производства. Бариста расскажут о сортах и помогут выбрать.</p>
+              <ul class="point-card__tags">
+                <li>кофе с собой</li>
+                <li>зерно</li>
+                <li>дрип-пакеты</li>
+              </ul>
+              <dl class="point-card__facts">
+                <div><dt>Часы работы</dt><dd>Пн–Пт 08:00–21:00<br>Сб–Вс 09:00–21:00</dd></div>
+                <div><dt>Телефон</dt><dd><a href="tel:+79516553649">+7 (951) 655-36-49</a></dd></div>
+                <div><dt>Рейтинг</dt><dd>4,7 на Яндекс Картах (27 оценок) · 5,0 в 2ГИС (5 оценок)</dd></div>
+              </dl>
+              <div class="point-card__actions">
+                <a class="btn btn--small" href="https://yandex.ru/maps/org/zharkoff/170841524161" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах&nbsp;↗</a>
+              </div>
+            </article>
+
+            <article class="point-card" id="point-suzdal" data-point="suzdal" hidden>
+              <p class="point-card__label">ЖК «Новоорловский»</p>
+              <h3 class="point-card__title">Суздальское шоссе, 22, корп. 2</h3>
+              <p class="point-card__meta">м. «Проспект Просвещения» — около 4,4 км · остановка «Шуваловский путепровод» — 265 м</p>
+              <p class="point-card__text">Точка в ЖК «Новоорловский»: собственная обжарка, авторские и сезонные напитки, свежая выпечка и мороженое. Можно с собакой, есть велопарковка.</p>
+              <ul class="point-card__tags">
+                <li>кофе с собой</li>
+                <li>авторские напитки</li>
+                <li>выпечка</li>
+                <li>можно с собакой</li>
+              </ul>
+              <dl class="point-card__facts">
+                <div><dt>Часы работы</dt><dd>Пн–Пт 08:00–21:00<br>Сб–Вс 09:00–21:00</dd></div>
+                <div><dt>Телефон</dt><dd><a href="tel:+79675134989">+7 (967) 513-49-89</a></dd></div>
+                <div><dt>Рейтинг</dt><dd>4,8 на Яндекс Картах (78 оценок) · 4,6 в 2ГИС (22 оценки) · «Хорошее место 2026»</dd></div>
+              </dl>
+              <div class="point-card__actions">
+                <a class="btn btn--small" href="https://yandex.ru/maps/org/kofe_zharkoff/14507908867" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах&nbsp;↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -931,7 +1294,7 @@ section[id] { scroll-margin-top: 86px; }
         <div class="beans-grid">
           <div class="beans__info">
             <p class="beans__lead">
-              Обжариваем кофе сами — на ул. Заречной, 56 — и привозим в точку свежие мешки.
+              Обжариваем кофе сами и привозим в точку свежие мешки.
               В ассортименте больше 30 сортов и смесей: Бразилия, Эфиопия, Колумбия, Коста-Рика,
               Гондурас, Никарагуа, Перу, Уганда, Вьетнам, Мексика и Папуа — Новая Гвинея.
             </p>
@@ -1188,8 +1551,42 @@ section[id] { scroll-margin-top: 86px; }
     });
   }
 
+  // Точки: выбор адреса — подробности справа
+  var pointBtns = document.querySelectorAll('.point-btn[data-point]');
+  var pointCards = document.querySelectorAll('.point-card[data-point]');
+  if (pointBtns.length && pointCards.length) {
+    var selectPoint = function (id, scrollToCard) {
+      for (var a = 0; a < pointBtns.length; a++) {
+        var on = pointBtns[a].getAttribute('data-point') === id;
+        pointBtns[a].classList.toggle('is-active', on);
+        pointBtns[a].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      var shown = null;
+      for (var b = 0; b < pointCards.length; b++) {
+        var isOn = pointCards[b].getAttribute('data-point') === id;
+        if (isOn) pointCards[b].removeAttribute('hidden'); else pointCards[b].setAttribute('hidden', '');
+        pointCards[b].classList.toggle('is-active', isOn);
+        if (isOn) shown = pointCards[b];
+      }
+      if (scrollToCard && shown && window.matchMedia && window.matchMedia('(max-width: 1020px)').matches) {
+        var rect = shown.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.6 || rect.top < 0) {
+          var y = rect.top + (window.pageYOffset || document.documentElement.scrollTop) - 84;
+          try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+        }
+      }
+    };
+    for (var p = 0; p < pointBtns.length; p++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          selectPoint(btn.getAttribute('data-point'), true);
+        });
+      })(pointBtns[p]);
+    }
+  }
+
   // Плавное появление секций
-  var items = document.querySelectorAll('.hero__text, .hero__photo, .feature, .menu-card, .season, .bean, .beans__info, .about, .about__photo, .review, .contacts, .map-card, .section__head');
+  var items = document.querySelectorAll('.hero__text, .hero__photo, .feature, .points, .menu-card, .season, .bean, .beans__info, .about, .about__photo, .review, .contacts, .map-card, .section__head');
   if (!items.length) return;
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
