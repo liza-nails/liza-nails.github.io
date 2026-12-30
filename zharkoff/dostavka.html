@@ -1045,6 +1045,52 @@ section[id] { scroll-margin-top: 86px; }
   .nav a { font-size: 13.5px; }
   .topbar__right { gap: 10px; }
 }
+/* ===== Переключатель разделов в шапке ===== */
+.nav .tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  flex: 0 0 auto;
+}
+.nav .tabs a {
+  display: inline-block;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s ease, color .2s ease;
+}
+.nav .tabs a:hover { color: var(--accent); }
+.nav .tabs a.is-active { background: var(--ink); color: var(--cream); }
+.nav .tabs a.is-active:hover { color: var(--cream); }
+.nav { gap: 18px; }
+
+@media (min-width: 1021px) and (max-width: 1320px) {
+  .nav { gap: 13px; }
+  .nav > a { font-size: 13.5px; }
+  .nav .tabs a { padding: 6px 11px; font-size: 12.5px; }
+  .topbar__right { gap: 10px; }
+}
+
+@media (max-width: 1020px) {
+  .nav .tabs {
+    align-self: flex-start;
+    margin: 10px 0 4px;
+  }
+  .nav .tabs a {
+    padding: 8px 16px;
+    font-size: 14px;
+    border-bottom: 0;
+  }
+}
 </style>
 </head>
 <body>
@@ -1054,7 +1100,7 @@ section[id] { scroll-margin-top: 86px; }
   <!-- ШАПКА -->
   <header class="topbar" id="topbar">
     <div class="topbar__inner">
-      <a class="logo" href="index.html" aria-label="Жаркофф — выбор раздела">
+      <a class="logo" href="index.html" aria-label="Жаркофф — на главную">
         <span class="logo__mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22"><ellipse cx="12" cy="12" rx="6.2" ry="9" fill="currentColor"/><path d="M12 3.4c-3.1 4.5-3.1 12.7 0 17.2" fill="none" stroke="#2A1C12" stroke-width="2" stroke-linecap="round"/></svg>
         </span>
@@ -1062,12 +1108,14 @@ section[id] { scroll-margin-top: 86px; }
       </a>
 
       <nav class="nav" id="mainNav" aria-label="Основная навигация">
-        <a href="#delivery">Доставка</a>
+        <span class="tabs" role="group" aria-label="Разделы сайта">
+          <a href="index.html">Предприятие</a>
+          <a href="dostavka.html" class="is-active" aria-current="page">Доставка</a>
+        </span>
         <a href="#how">Как заказать</a>
         <a href="#catalog">Зерно</a>
         <a href="#points">Точки</a>
         <a href="#contacts">Контакты</a>
-        <a href="predpriyatie.html">Предприятие&nbsp;↗</a>
       </nav>
 
       <div class="topbar__right">
@@ -1620,7 +1668,7 @@ section[id] { scroll-margin-top: 86px; }
         <div>
           <a class="footer__logo" href="index.html">Жаркофф</a>
           <p>Доставка кофе · сеть точек в Санкт-Петербурге</p>
-          <p class="footer__links"><a href="index.html">← Выбор раздела</a> · <a href="predpriyatie.html">Предприятие</a></p>
+          <p class="footer__links"><a href="index.html">← Раздел «Предприятие»</a></p>
         </div>
         <p><a href="tel:+79516553649">+7 (951) 655-36-49</a></p>
       </div>
